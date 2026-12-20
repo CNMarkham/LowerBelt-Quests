@@ -265,25 +265,33 @@
     const empty = document.getElementById("empty-message");
     let activeBelt = "All";
 
-    function renderFilters() {
-      // Clear the existing buttons before rebuilding them.
-      // Without this, every filter click adds another set of tabs.
-      filters.innerHTML = "";
+function renderFilters() {
+  filters.innerHTML = "";
 
-      ["All", ...beltOrder].forEach((belt) => {
-        const button = document.createElement("button");
-        button.className = "filter";
-        button.type = "button";
-        button.textContent = belt;
-        button.setAttribute("aria-pressed", String(belt === activeBelt));
-        button.addEventListener("click", () => {
-          activeBelt = belt;
-          renderFilters();
-          renderActivities();
-        });
-        filters.appendChild(button);
+  ["All", ...beltOrder].forEach((belt) => {
+    const button = document.createElement("button");
+    button.className = "filter";
+    button.type = "button";
+    button.textContent = belt;
+    button.setAttribute("aria-pressed", String(belt === activeBelt));
+
+    button.addEventListener("click", () => {
+      activeBelt = belt;
+
+      // Update selected tab without recreating the buttons
+      filters.querySelectorAll(".filter").forEach((filterButton) => {
+        filterButton.setAttribute(
+          "aria-pressed",
+          String(filterButton.textContent === activeBelt)
+        );
       });
-    }
+
+      renderActivities();
+    });
+
+    filters.appendChild(button);
+  });
+}
 
     function renderActivities() {
       list.innerHTML = "";

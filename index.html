@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A collection of MakeCode Arcade activities organized by belt level.">
+  <title>Arcade Creator Quest | MakeCode Arcade</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172554;
+      --muted: #52627d;
+      --surface: #ffffff;
+      --page: #f3f7ff;
+      --line: #dce6f5;
+      --brand: #5b43c6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--page);
+      color: var(--ink);
+    }
+    .hero {
+      padding: 48px 20px 42px;
+      color: white;
+      background:
+        radial-gradient(circle at 88% 20%, rgba(255, 211, 77, .32) 0 7%, transparent 7.5%),
+        radial-gradient(circle at 94% 70%, rgba(255, 255, 255, .15) 0 4%, transparent 4.5%),
+        linear-gradient(125deg, #24145f, #4b35b8 58%, #1689c7);
+    }
+    .hero-inner, main { width: min(1100px, calc(100% - 36px)); margin: 0 auto; }
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      opacity: .8;
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.08; }
+    .intro { max-width: 700px; margin: 14px 0 0; color: #e8edff; line-height: 1.65; font-size: 1.05rem; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 22px;
+      padding: 8px 13px; border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px; background: rgba(255,255,255,.12);
+      color: #fff4c2; font-size: .86rem; font-weight: 750;
+    }
+    .mission {
+      margin: 0 0 26px; padding: 19px 21px; border: 1px solid #d8e4ff;
+      border-radius: 16px; background: linear-gradient(110deg, #fff, #eef5ff);
+      box-shadow: 0 5px 18px rgba(39, 68, 130, .06);
+    }
+    .mission h2 { margin: 0 0 6px; font-size: 1.12rem; color: #302078; }
+    .mission p { margin: 0; color: #4c5c78; line-height: 1.6; }
+    .section-heading h2 { color: #26366a; }
+    .card { position: relative; }
+    .card img { transition: transform .25s ease; }
+    .card:hover img { transform: scale(1.035); }
+    .card-body { position: relative; }
+    .card-title { color: #202d59; }
+    .open-label { color: #563cc4; }
+    .level-note { margin: -7px 0 15px; color: var(--muted); font-size: .9rem; }
+    .sparkle { color: #ffd34d; }
+    main { padding: 30px 0 56px; }
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 28px;
+    }
+    .count { color: var(--muted); font-size: .94rem; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter {
+      border: 1px solid var(--line); background: white; color: #334155;
+      padding: 8px 13px; border-radius: 999px; cursor: pointer;
+      font: inherit; font-size: .88rem; font-weight: 650;
+    }
+    .filter:hover { border-color: #9bb0d8; }
+    .filter[aria-pressed="true"] { background: #1e3a8a; border-color: #1e3a8a; color: white; }
+    .belt-section { margin: 30px 0 38px; }
+    .section-heading {
+      display: flex; align-items: center; gap: 12px; margin: 0 0 15px;
+    }
+    .section-heading h2 { margin: 0; font-size: 1.35rem; }
+    .section-heading span {
+      color: var(--muted); font-size: .85rem; font-weight: 600;
+      background: #e8edf5; border-radius: 999px; padding: 4px 9px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 17px; }
+    .card {
+      display: block; overflow: hidden; color: inherit; text-decoration: none;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 15px; box-shadow: 0 3px 12px rgba(15, 23, 42, .045);
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-3px); border-color: #a8b9d8;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, .11); outline: none;
+    }
+    .card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #e8eef7; }
+    .card-body { padding: 14px 15px 16px; }
+    .card-title { margin: 0; font-size: 1rem; font-weight: 750; }
+    .card-meta { margin: 6px 0 0; color: var(--muted); font-size: .84rem; }
+    .open-label { display: inline-block; margin-top: 12px; color: var(--brand); font-size: .85rem; font-weight: 750; }
+    .empty { display: none; padding: 24px; text-align: center; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 20px; text-align: center; color: var(--muted); font-size: .85rem; }
+    @media (max-width: 520px) {
+      .hero { padding: 36px 0 30px; }
+      .toolbar { align-items: flex-start; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .card-body { padding: 11px; }
+      .card-title { font-size: .9rem; }
+      .card-meta, .open-label { font-size: .78rem; }
+    }
+    @media (max-width: 350px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">🕹️ Your game-making adventure starts here</p>
+      <h1>Arcade Creator Quest!</h1>
+      <p class="intro">Ready to see what you can build? These are finished example games made with MakeCode Arcade. Explore them, play around, and get inspired — then you'll learn the skills to create your very own games!</p>
+      <div class="hero-tag">⭐ PLAY • EXPLORE • GET INSPIRED • CREATE</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="mission">
+      <h2>🚀 Your mission: find your next big idea!</h2>
+      <p>Pick a belt level and click any game card to play its example. As you learn new coding skills, you'll unlock the ability to make games like these — with your own characters, challenges, and creative twists.</p>
+    </section>
+    <div class="toolbar">
+      <div class="count" id="activity-count" aria-live="polite">16 game examples</div>
+      <nav class="filters" id="filters" aria-label="Choose a belt level"></nav>
+    </div>
+    <div id="activity-list"></div>
+    <p class="empty" id="empty-message">No activities found.</p>
+  </main>
+
+  <footer>🎮 Play the examples. Imagine what's possible. Then build your own!<br>Made for future game creators with MakeCode Arcade.</footer>
+
+  <script>
+    // Each card's title, belt, destination link and thumbnail are defined here.
+    // Edit these values to update the activities shown on your page.
+    const activities = [
+  {
+    "title": "White Belt — Activity 01",
+    "belt": "White Belt",
+    "url": "https://arcade.makecode.com/S67979-64680-23649-46858",
+    "image": "thumbnails/project-01.svg",
+    "number": 1
+  },
+  {
+    "title": "White Belt — Activity 02",
+    "belt": "White Belt",
+    "url": "https://arcade.makecode.com/S71139-88919-08674-75924",
+    "image": "thumbnails/project-02.svg",
+    "number": 2
+  },
+  {
+    "title": "White Belt — Activity 03",
+    "belt": "White Belt",
+    "url": "https://arcade.makecode.com/S90855-96223-25207-61473",
+    "image": "thumbnails/project-03.svg",
+    "number": 3
+  },
+  {
+    "title": "Low Yellow Belt — Activity 04",
+    "belt": "Low Yellow Belt",
+    "url": "https://arcade.makecode.com/S25905-54932-75416-32834",
+    "image": "thumbnails/project-04.svg",
+    "number": 4
+  },
+  {
+    "title": "Low Yellow Belt — Activity 05",
+    "belt": "Low Yellow Belt",
+    "url": "https://arcade.makecode.com/S44243-14147-29858-54139",
+    "image": "thumbnails/project-05.svg",
+    "number": 5
+  },
+  {
+    "title": "Low Yellow Belt — Activity 06",
+    "belt": "Low Yellow Belt",
+    "url": "https://arcade.makecode.com/S08943-03571-73962-54411",
+    "image": "thumbnails/project-06.svg",
+    "number": 6
+  },
+  {
+    "title": "High Yellow Belt — Activity 07",
+    "belt": "High Yellow Belt",
+    "url": "https://arcade.makecode.com/S50755-90704-63012-60732",
+    "image": "thumbnails/project-07.svg",
+    "number": 7
+  },
+  {
+    "title": "High Yellow Belt — Activity 08",
+    "belt": "High Yellow Belt",
+    "url": "https://arcade.makecode.com/S09026-12069-20796-61490",
+    "image": "thumbnails/project-08.svg",
+    "number": 8
+  },
+  {
+    "title": "High Yellow Belt — Activity 09",
+    "belt": "High Yellow Belt",
+    "url": "https://arcade.makecode.com/S72749-06658-26189-85375",
+    "image": "thumbnails/project-09.svg",
+    "number": 9
+  },
+  {
+    "title": "Low Orange Belt — Activity 10",
+    "belt": "Low Orange Belt",
+    "url": "https://arcade.makecode.com/S21245-09908-05660-61398",
+    "image": "thumbnails/project-10.svg",
+    "number": 10
+  },
+  {
+    "title": "Low Orange Belt — Activity 11",
+    "belt": "Low Orange Belt",
+    "url": "https://arcade.makecode.com/S78997-83324-74811-80850",
+    "image": "thumbnails/project-11.svg",
+    "number": 11
+  },
+  {
+    "title": "Low Orange Belt — Activity 12",
+    "belt": "Low Orange Belt",
+    "url": "https://arcade.makecode.com/S55623-54982-25622-72459",
+    "image": "thumbnails/project-12.svg",
+    "number": 12
+  },
+  {
+    "title": "Low Orange Belt — Activity 13",
+    "belt": "Low Orange Belt",
+    "url": "https://arcade.makecode.com/S21180-48679-90441-89847",
+    "image": "thumbnails/project-13.svg",
+    "number": 13
+  },
+  {
+    "title": "High Orange Belt — Activity 14",
+    "belt": "High Orange Belt",
+    "url": "https://arcade.makecode.com/S68239-51349-19169-42661",
+    "image": "thumbnails/project-14.svg",
+    "number": 14
+  },
+  {
+    "title": "High Orange Belt — Activity 15",
+    "belt": "High Orange Belt",
+    "url": "https://arcade.makecode.com/S92012-75158-36280-17400",
+    "image": "thumbnails/project-15.svg",
+    "number": 15
+  },
+  {
+    "title": "High Orange Belt — Activity 16",
+    "belt": "High Orange Belt",
+    "url": "https://arcade.makecode.com/S47368-86803-71219-22982",
+    "image": "thumbnails/project-16.svg",
+    "number": 16
+  }
+];
+
+    const beltOrder = ["White Belt", "Low Yellow Belt", "High Yellow Belt", "Low Orange Belt", "High Orange Belt"];
+    const list = document.getElementById("activity-list");
+    const filters = document.getElementById("filters");
+    const count = document.getElementById("activity-count");
+    const empty = document.getElementById("empty-message");
+    let activeBelt = "All";
+
+    function renderFilters() {
+      // Clear the existing buttons before rebuilding them.
+      // Without this, every filter click adds another set of tabs.
+      filters.innerHTML = "";
+
+      ["All", ...beltOrder].forEach((belt) => {
+        const button = document.createElement("button");
+        button.className = "filter";
+        button.type = "button";
+        button.textContent = belt;
+        button.setAttribute("aria-pressed", String(belt === activeBelt));
+        button.addEventListener("click", () => {
+          activeBelt = belt;
+          renderFilters();
+          renderActivities();
+        });
+        filters.appendChild(button);
+      });
+    }
+
+    function renderActivities() {
+      list.innerHTML = "";
+      const visible = activities.filter(item => activeBelt === "All" || item.belt === activeBelt);
+      count.textContent = `${visible.length} ${visible.length === 1 ? "activity" : "activities"}`;
+      empty.style.display = visible.length ? "none" : "block";
+
+      beltOrder.forEach((belt) => {
+        const group = visible.filter(item => item.belt === belt);
+        if (!group.length) return;
+
+        const section = document.createElement("section");
+        section.className = "belt-section";
+
+        const heading = document.createElement("div");
+        heading.className = "section-heading";
+        const title = document.createElement("h2");
+        title.textContent = belt;
+        const total = document.createElement("span");
+        total.textContent = `${group.length} ${group.length === 1 ? "activity" : "activities"}`;
+        heading.append(title, total);
+
+        const grid = document.createElement("div");
+        grid.className = "grid";
+
+        group.forEach((item) => {
+          const card = document.createElement("a");
+          card.className = "card";
+          card.href = item.url;
+          card.target = "_blank";
+          card.rel = "noopener noreferrer";
+          card.setAttribute("aria-label", `${item.title} — play this finished example in a new tab`);
+
+          const img = document.createElement("img");
+          img.src = item.image;
+          img.alt = `${item.belt} activity thumbnail`;
+          img.loading = "lazy";
+
+          const body = document.createElement("div");
+          body.className = "card-body";
+          const cardTitle = document.createElement("h3");
+          cardTitle.className = "card-title";
+          cardTitle.textContent = item.title;
+          const meta = document.createElement("p");
+          meta.className = "card-meta";
+          meta.textContent = item.belt;
+          const open = document.createElement("span");
+          open.className = "open-label";
+          open.textContent = "Play this example ↗";
+
+          body.append(cardTitle, meta, open);
+          card.append(img, body);
+          grid.appendChild(card);
+        });
+
+        section.append(heading, grid);
+        list.appendChild(section);
+      });
+    }
+
+    renderFilters();
+    renderActivities();
+  </script>
+</body>
+</html>

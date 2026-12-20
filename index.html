@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A collection of MakeCode Arcade activities organized by belt level.">
-  <title>MakeCode Arcade Activities</title>
+  <title>Arcade Creator Quest | MakeCode Arcade</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #182235;
-      --muted: #64748b;
+      --ink: #172554;
+      --muted: #52627d;
       --surface: #ffffff;
-      --page: #f4f7fb;
-      --line: #e2e8f0;
-      --brand: #3156a6;
+      --page: #f3f7ff;
+      --line: #dce6f5;
+      --brand: #5b43c6;
     }
     * { box-sizing: border-box; }
     body {
@@ -23,9 +23,12 @@
       color: var(--ink);
     }
     .hero {
-      padding: 48px 20px 38px;
+      padding: 48px 20px 42px;
       color: white;
-      background: linear-gradient(125deg, #172554, #3156a6 65%, #5684c7);
+      background:
+        radial-gradient(circle at 88% 20%, rgba(255, 211, 77, .32) 0 7%, transparent 7.5%),
+        radial-gradient(circle at 94% 70%, rgba(255, 255, 255, .15) 0 4%, transparent 4.5%),
+        linear-gradient(125deg, #24145f, #4b35b8 58%, #1689c7);
     }
     .hero-inner, main { width: min(1100px, calc(100% - 36px)); margin: 0 auto; }
     .eyebrow {
@@ -37,7 +40,29 @@
       opacity: .8;
     }
     h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.08; }
-    .intro { max-width: 650px; margin: 14px 0 0; color: #e2eaff; line-height: 1.6; }
+    .intro { max-width: 700px; margin: 14px 0 0; color: #e8edff; line-height: 1.65; font-size: 1.05rem; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 22px;
+      padding: 8px 13px; border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px; background: rgba(255,255,255,.12);
+      color: #fff4c2; font-size: .86rem; font-weight: 750;
+    }
+    .mission {
+      margin: 0 0 26px; padding: 19px 21px; border: 1px solid #d8e4ff;
+      border-radius: 16px; background: linear-gradient(110deg, #fff, #eef5ff);
+      box-shadow: 0 5px 18px rgba(39, 68, 130, .06);
+    }
+    .mission h2 { margin: 0 0 6px; font-size: 1.12rem; color: #302078; }
+    .mission p { margin: 0; color: #4c5c78; line-height: 1.6; }
+    .section-heading h2 { color: #26366a; }
+    .card { position: relative; }
+    .card img { transition: transform .25s ease; }
+    .card:hover img { transform: scale(1.035); }
+    .card-body { position: relative; }
+    .card-title { color: #202d59; }
+    .open-label { color: #563cc4; }
+    .level-note { margin: -7px 0 15px; color: var(--muted); font-size: .9rem; }
+    .sparkle { color: #ffd34d; }
     main { padding: 30px 0 56px; }
     .toolbar {
       display: flex; align-items: center; justify-content: space-between;
@@ -93,22 +118,27 @@
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <p class="eyebrow">Learning activities</p>
-      <h1>MakeCode Arcade</h1>
-      <p class="intro">Choose an activity below to open it in Microsoft MakeCode Arcade. Activities are grouped by belt level to make them easy to find.</p>
+      <p class="eyebrow">🕹️ Your game-making adventure starts here</p>
+      <h1>Arcade Creator Quest!</h1>
+      <p class="intro">Ready to see what you can build? These are finished example games made with MakeCode Arcade. Explore them, play around, and get inspired — then you'll learn the skills to create your very own games!</p>
+      <div class="hero-tag">⭐ PLAY • EXPLORE • GET INSPIRED • CREATE</div>
     </div>
   </header>
 
   <main>
+    <section class="mission">
+      <h2>🚀 Your mission: find your next big idea!</h2>
+      <p>Pick a belt level and click any game card to play its example. As you learn new coding skills, you'll unlock the ability to make games like these — with your own characters, challenges, and creative twists.</p>
+    </section>
     <div class="toolbar">
-      <div class="count" id="activity-count" aria-live="polite">16 activities</div>
-      <nav class="filters" id="filters" aria-label="Filter activities by belt"></nav>
+      <div class="count" id="activity-count" aria-live="polite">16 game examples</div>
+      <nav class="filters" id="filters" aria-label="Choose a belt level"></nav>
     </div>
     <div id="activity-list"></div>
     <p class="empty" id="empty-message">No activities found.</p>
   </main>
 
-  <footer>MakeCode Arcade activities · Select a thumbnail to open an activity</footer>
+  <footer>🎮 Play the examples. Imagine what's possible. Then build your own!<br>Made for future game creators with MakeCode Arcade.</footer>
 
   <script>
     // Each card's title, belt, destination link and thumbnail are defined here.
@@ -281,7 +311,7 @@
           card.href = item.url;
           card.target = "_blank";
           card.rel = "noopener noreferrer";
-          card.setAttribute("aria-label", `${item.title} — opens in a new tab`);
+          card.setAttribute("aria-label", `${item.title} — play this finished example in a new tab`);
 
           const img = document.createElement("img");
           img.src = item.image;
@@ -298,7 +328,7 @@
           meta.textContent = item.belt;
           const open = document.createElement("span");
           open.className = "open-label";
-          open.textContent = "Open activity ↗";
+          open.textContent = "Play this example ↗";
 
           body.append(cardTitle, meta, open);
           card.append(img, body);

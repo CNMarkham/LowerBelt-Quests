@@ -266,6 +266,10 @@
     let activeBelt = "All";
 
     function renderFilters() {
+      // Clear the existing buttons before rebuilding them.
+      // Without this, every filter click adds another set of tabs.
+      filters.innerHTML = "";
+
       ["All", ...beltOrder].forEach((belt) => {
         const button = document.createElement("button");
         button.className = "filter";
